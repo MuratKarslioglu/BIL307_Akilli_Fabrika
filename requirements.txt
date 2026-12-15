@@ -1,0 +1,29 @@
+# BIL307 Hackathon - ortak ortam
+# Python 3.13 gerekli. notebook.ipynb bu surumlerle test edildi.
+#
+# Kurulum (PowerShell, proje klasorunde):
+#   py -3.13 -m venv venv
+#   .\venv\Scripts\Activate.ps1
+#   python -m pip install -r requirements.txt
+#
+# VS Code: notebook.ipynb'yi ac, cekirdek olarak "venv (Python 3.13)" sec.
+
+# Veri ve model
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+
+# Grafik (kumeleme / PCA / elbow)
+matplotlib==3.10.8
+
+# Notebook
+ipykernel==6.29.5
+jupyterlab==4.3.5
+nbconvert==7.16.6
+
+# Ek modeller kullanilacaksa yorum isaretini kaldirin ve surumu ekibe bildirin:
+# xgboost
+# lightgbm
