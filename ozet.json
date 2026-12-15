@@ -1,17 +1,17 @@
 {
-  "grup_no": 0,
+  "grup_no": 6,
   "uyeler": [
     {
-      "ad_soyad": "Alperen ...",
-      "ogrenci_no": "B000000000"
+      "ad_soyad": "Eyüp Alperen Topal",
+      "ogrenci_no": "24010903066"
     },
     {
-      "ad_soyad": "Murat ...",
-      "ogrenci_no": "B000000000"
+      "ad_soyad": "Murat Karslıoğlu",
+      "ogrenci_no": "24010903047"
     },
     {
-      "ad_soyad": "Ruveyda ...",
-      "ogrenci_no": "B000000000"
+      "ad_soyad": "Ruveyda Nur Özdemir",
+      "ogrenci_no": "24010903035"
     }
   ],
   "veri_hazirlik": {
@@ -122,6 +122,6 @@
     "araclar": [
       "Claude Code (Anthropic)"
     ],
-    "ne_icin": "Kod yazimi, hata ayiklama ve notebook entegrasyonu; tum tercihler ekip uyelerince incelendi ve anlasildi. (Grup gercek kullanima gore duzeltmeli)"
+    "ne_icin": "Claude Code, veri on isleme, model secimi ve hiperparametre optimizasyonu icin kullanildi; ozellikle pipeline tasarimi ve model karsilastirmasi öğrenciler tarafından yapildi."
   }
 }
