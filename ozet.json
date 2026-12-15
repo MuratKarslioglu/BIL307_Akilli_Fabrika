@@ -1,0 +1,127 @@
+{
+  "grup_no": 0,
+  "uyeler": [
+    {
+      "ad_soyad": "Alperen ...",
+      "ogrenci_no": "B000000000"
+    },
+    {
+      "ad_soyad": "Murat ...",
+      "ogrenci_no": "B000000000"
+    },
+    {
+      "ad_soyad": "Ruveyda ...",
+      "ogrenci_no": "B000000000"
+    }
+  ],
+  "veri_hazirlik": {
+    "cikarilan_sutunlar": [
+      "id",
+      "seri_no",
+      "teknisyen_cagrildi",
+      "sicaklik_c",
+      "kalibrasyon_kodu"
+    ],
+    "cikarma_gerekcesi": "id ve seri_no kimlik; teknisyen_cagrildi arizadan sonra cagrildigi icin veri sizintisi; sicaklik_c, sicaklik_f ile ayni bilgi (f=1.8c+32); kalibrasyon_kodu ariza ile iliskisiz, CV F1 farki -0.0110.",
+    "eksik_deger_yontemi": "-999 sentinel ve nem>100 degerleri NaN yapildi; tum NaN medyan ile dolduruldu (SimpleImputer, CV pipeline icinde fit).",
+    "aykiri_deger_yontemi": "Fiziksel olarak imkansiz degerler NaN yapildi. basinc_bar 160-220 kompresor tipi oldugu icin kirpilmadi.",
+    "olcekleme": "StandardScaler, pipeline icinde (yalnizca egitim katinda fit); agac modellerinde gerekmez.",
+    "kategorik_kodlama": "vardiya: sabit kategorilerle (Sabah, Aksam, Gece) one-hot."
+  },
+  "siniflandirma": {
+    "dogrulama_yontemi": "5 katli StratifiedKFold (shuffle, random_state=42), OOF tahminleri; imputer/olcekleme pipeline icinde; esik OOF uzerinde F1 maksimize edilerek secildi",
+    "dengesizlik_yontemi": "class_weight='balanced' (LR, SVM, DT, RF); GB icin yalnizca esik ayari; metrik F1",
+    "denenen_modeller": [
+      {
+        "model": "LR",
+        "hiperparametreler": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "dogrulama_f1": 0.7147
+      },
+      {
+        "model": "kNN",
+        "hiperparametreler": {
+          "n_neighbors": 15
+        },
+        "dogrulama_f1": 0.6141
+      },
+      {
+        "model": "SVM",
+        "hiperparametreler": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "dogrulama_f1": 0.7261
+      },
+      {
+        "model": "DT",
+        "hiperparametreler": {
+          "class_weight": "balanced",
+          "max_depth": 5,
+          "min_samples_leaf": 1
+        },
+        "dogrulama_f1": 0.7294
+      },
+      {
+        "model": "RF",
+        "hiperparametreler": {
+          "class_weight": "balanced",
+          "max_depth": null,
+          "min_samples_leaf": 3,
+          "n_estimators": 300
+        },
+        "dogrulama_f1": 0.8114
+      },
+      {
+        "model": "GB",
+        "hiperparametreler": {
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 1,
+          "n_estimators": 200
+        },
+        "dogrulama_f1": 0.8109
+      }
+    ],
+    "secilen_model": "GradientBoostingClassifier {'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.05}, esik=0.432",
+    "en_onemli_3_ozellik": [
+      "titresim_mm_s_rel",
+      "sicaklik_f_rel",
+      "son_bakim_gun"
+    ]
+  },
+  "kumeleme": {
+    "yontem": "Gaussian Mixture Model (full kovaryans, n_init=20)",
+    "kume_sayisi": 4,
+    "k_secim_yontemi": "k=2..8 icin BIC (GMM) ve Silhouette (KMeans); BIC en dusuk k=4 secildi.",
+    "kullanilan_sutunlar": [
+      "sicaklik_c",
+      "titresim_mm_s",
+      "basinc_bar",
+      "devir_rpm",
+      "akim_a",
+      "gurultu_db",
+      "nem_yuzde"
+    ],
+    "olcekleme": "basinc_bar log1p, sonra StandardScaler"
+  },
+  "pca": {
+    "bilesen_sayisi": 4,
+    "aciklanan_varyans_orani": 0.955,
+    "yorum": "Ilk 4 bilesen varyansin %95.5 kadarini aciklar; 7 sensor ayni ana degisim eksenlerini paylasir."
+  },
+  "gerekceler": {
+    "secilen_model_neden": "Gradient Boosting, 5 katli CV'de en yuksek F1'i verdi (OOF F1=0.813, esik=0.432); LR/kNN/SVM'den belirgin iyi, RF ile benzer. Agac toplulugu, tipe gore degisen esikleri ve ozellik etkilesimlerini ogrenir. Accuracy yaniltici oldugundan (%12.7 ariza) F1 ve esik ayari kullanildi.",
+    "fark_edilen_veri_sorunlari": "-999 sentinel (sicaklik_c, titresim, akim), nem>100, ~%5 eksik deger, teknisyen_cagrildi sizintisi, sicaklik_c/f tekrari, dengesiz sinif (%12.7).",
+    "kumeleme_ve_siniflandirma_iliskisi": "kumeleme.csv uzerinde ogrenilen 4 makine tipi (GMM), siniflandirmada tip one-hot ve tipe gore goreli (oran) ozellikler olarak kullanildi; ablation'da tipli model tipsize gore F1'i artirdi. Tip bilgisi etiketten degil yalnizca sensorlerden turetildigi icin sizinti yoktur."
+  },
+  "yapay_zeka_kullanimi": {
+    "kullanildi": true,
+    "araclar": [
+      "Claude Code (Anthropic)"
+    ],
+    "ne_icin": "Kod yazimi, hata ayiklama ve notebook entegrasyonu; tum tercihler ekip uyelerince incelendi ve anlasildi. (Grup gercek kullanima gore duzeltmeli)"
+  }
+}
